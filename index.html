@@ -481,97 +481,147 @@ section{padding:104px 0;position:relative}
 #torii3dCanvas{width:100%;height:100%;display:block}
 
 /* ---------- SOCIAL PROOF / GOOGLE REVIEWS ---------- */
-.social-proof{background:var(--paper);overflow:hidden}
-.social-proof .section-head{max-width:640px;margin:0 auto 0;text-align:center}
-.social-proof .section-head{text-align:center}
-.reviews-title-block{display:block;text-align:center}
-.reviews-title-line1{
-  display:block;color:#8B1E1E;font-size:clamp(1.9rem,4.5vw,3rem);font-weight:800;
-  letter-spacing:-.02em;text-transform:uppercase;line-height:1.05;margin-bottom:6px;
-  font-family:var(--display);
+/* ---------- DEPOIMENTOS (Google) ---------- */
+.tm{
+  position:relative;isolation:isolate;overflow:hidden;
+  padding:clamp(76px,8vw,116px) 0 clamp(60px,6vw,92px);
+  background-color:var(--paper);
+  background-image:radial-gradient(60% 55% at 10% 0%,rgba(146,0,0,.05),transparent 72%),radial-gradient(55% 45% at 94% 6%,rgba(33,29,25,.06),transparent 72%),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .13 0 0 0 0 .11 0 0 0 0 .09 0 0 0 .045 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
 }
-.reviews-title-line2{
-  display:block;color:#141414;font-size:clamp(1.9rem,4.5vw,3rem);font-weight:800;
-  letter-spacing:-.02em;text-transform:uppercase;line-height:1.05;margin-bottom:18px;
-  font-family:var(--display);
-}
-.google-bar{
-  display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;
-  margin:28px 0 48px;
-}
-.google-bar .stars{display:inline-flex;gap:3px}
-.google-bar .stars svg{width:20px;height:20px;fill:#F59E0B}
-.google-bar .score{font-weight:700;color:#141414;font-size:1.1rem;font-family:var(--body)}
-.google-bar .divider{width:1px;height:16px;background:var(--line)}
-.google-bar .caption{color:#5B554C;font-size:.92rem}
-.google-bar .g-badge{display:inline-flex;width:20px;height:20px;flex:0 0 auto}
-.google-bar .g-badge svg{width:100%;height:100%}
+.tm-sakura{position:absolute;left:0;top:0;width:clamp(150px,21vw,350px);z-index:0;pointer-events:none}
+.tm-sakura img{width:100%;height:auto}
+.tm-bird{position:absolute;width:clamp(22px,2.6vw,40px);height:auto;aspect-ratio:64/48;overflow:visible}
+.tm-bird-1{left:calc(30.5% - clamp(11px,1.3vw,20px));top:calc(9.8% - clamp(15px,1.8vw,29px))}
+.tm-bird-2{left:calc(57.8% - clamp(11px,1.3vw,20px));top:calc(19.3% - clamp(15px,1.8vw,29px));transform:scaleX(-1)}
+.tm-fuji{position:absolute;right:-1%;top:0;width:clamp(240px,40vw,620px);height:auto;max-width:none;opacity:.34;z-index:0;pointer-events:none}
+.tm-top{position:relative;z-index:1;text-align:center;padding:0 24px}
+.tm-kanji{margin:0 0 14px;font-family:var(--mincho);font-size:clamp(1rem,1.3vw,1.2rem);letter-spacing:.5em;text-indent:.5em;color:var(--gray-deep);font-weight:500}
+.tm-title{margin:0;font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(1.85rem,4.3vw,3.2rem);line-height:1.08;letter-spacing:-.01em;text-wrap:balance}
+.tm-title .a{color:var(--ink)}
+.tm-title .b{color:var(--red)}
+.tm-rating{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:22px 0 0;font-family:var(--body);font-size:.98rem;color:var(--ink-soft)}
+.tm-rule{width:34px;height:2px;background:var(--red);flex:0 0 auto}
+.tm-stars,.tm-st{display:inline-flex;gap:2px}
+.tm-stars svg{width:20px;height:20px;fill:#E3A21A}
+.tm-st svg{width:15px;height:15px;fill:#E3A21A}
+.tm-score{color:var(--ink);font-size:1.1rem}
+.tm-gl{color:var(--ink-soft);text-decoration:underline;text-decoration-color:rgba(91,85,76,.4);text-underline-offset:3px;transition:color .2s,text-decoration-color .2s}
+.tm-gl:hover{color:var(--red);text-decoration-color:var(--red)}
+.tm-g{width:20px;height:20px;flex:0 0 auto}
+@media(max-width:560px){.tm-sep{display:none}.tm-rating{gap:8px 12px}}
 
-.reviews-marquee{position:relative;width:100%}
-.reviews-marquee::before,.reviews-marquee::after{
-  content:"";position:absolute;top:0;bottom:0;width:80px;z-index:2;pointer-events:none;
+.tm-car{position:relative;z-index:1;max-width:1480px;margin:clamp(34px,4vw,52px) auto 0;padding:0 72px;--gap:22px;--per:4}
+.tm-viewport{
+  overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-ms-overflow-style:none;
+  padding:16px 6px 38px;margin:-16px -6px -38px;scroll-padding-inline:6px;overscroll-behavior-x:contain;
 }
-.reviews-marquee::before{left:0;background:linear-gradient(90deg,var(--paper),transparent)}
-.reviews-marquee::after{right:0;background:linear-gradient(270deg,var(--paper),transparent)}
-.marquee-viewport{
-  overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none;
+.tm-viewport::-webkit-scrollbar{display:none}
+.tm-viewport:focus-visible{outline:2px solid var(--red);outline-offset:-2px;border-radius:12px}
+.tm-track{display:flex;gap:var(--gap);margin:0;padding:0;list-style:none;align-items:stretch}
+.tm-track::after{content:"";flex:0 0 1px}
+.tm-card{
+  flex:0 0 calc((100% - (var(--per) - 1) * var(--gap)) / var(--per));scroll-snap-align:start;
+  background:#fff;border:1px solid rgba(33,29,25,.06);border-radius:18px;padding:24px 22px 20px;
+  box-shadow:0 16px 36px -22px rgba(33,29,25,.28),0 2px 6px rgba(33,29,25,.04);
+  display:flex;flex-direction:column;
 }
-.marquee-viewport::-webkit-scrollbar{display:none}
-.marquee-track{display:flex;gap:22px;width:max-content}
+.tm-head-row{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.tm-av{flex:0 0 auto;width:44px;height:44px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:700 1.05rem/1 var(--body)}
+.tm-who{min-width:0}
+.tm-name{display:block;font-family:var(--body);font-weight:700;font-size:.98rem;line-height:1.25;color:var(--ink);overflow-wrap:anywhere}
+.tm-meta{display:flex;align-items:center;gap:8px;margin-top:3px}
+.tm-time{font-size:.8rem;color:var(--ink-soft)}
+.tm-text{
+  margin:0;font-family:var(--body);font-size:.95rem;line-height:1.62;color:#4F4F4F;
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:8;line-clamp:8;overflow:hidden;
+}
+.tm-card.open .tm-text{display:block;-webkit-line-clamp:unset;line-clamp:unset;overflow:visible}
+.tm-expand{align-self:flex-start;margin:10px 0 0;padding:6px 0;min-height:32px;background:none;border:0;color:var(--red);font:600 .85rem var(--body);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.tm-expand:hover{color:var(--red-deep)}
+.tm-nav{
+  position:absolute;top:50%;translate:0 -50%;z-index:3;width:48px;height:48px;border-radius:50%;border:0;padding:0;
+  background:var(--red);color:#fff;display:grid;place-items:center;cursor:pointer;
+  box-shadow:0 12px 26px -10px rgba(101,0,0,.55);transition:background .25s,transform .25s,box-shadow .25s;
+}
+.tm-nav svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.tm-nav:hover{background:var(--red-deep);transform:scale(1.07)}
+.tm-nav:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.tm-prev{left:12px}.tm-next{right:12px}
+.tm-dots{position:relative;z-index:1;display:flex;justify-content:center;margin-top:22px}
+.tm-dot{position:relative;width:36px;height:44px;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tm-dot::before{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;translate:-50% -50%;border-radius:50%;box-shadow:inset 0 0 0 2px var(--ink-soft);transition:background .25s,width .25s,box-shadow .25s}
+.tm-dot:hover::before{box-shadow:inset 0 0 0 2px var(--red)}
+.tm-dot.is-active::before{width:24px;border-radius:999px;background:var(--red);box-shadow:none}
+.tm-dot:focus-visible{outline:2px solid var(--red);outline-offset:-4px;border-radius:12px}
+.tm-more{position:relative;z-index:1;text-align:center;margin:8px 0 0;font-family:var(--body);font-size:.95rem}
+.tm-more a{color:var(--red);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.tm-more a:hover{color:var(--red-deep)}
+@media(min-width:1700px){.tm-car{--per:5;max-width:1760px}}
+@media(max-width:1099px){.tm-car{--per:2;padding:0 64px}}
+@media(max-width:720px){
+  .tm{padding-top:84px}
+  .tm-car{--per:1;--gap:14px;padding:0}
+  .tm-viewport{padding-inline:20px;margin-inline:0;scroll-padding-inline:20px}
+  .tm-card{flex-basis:calc(100% - 30px)}
+  .tm-nav{display:none}
+  .tm-sakura{width:150px}
+  .tm-fuji{width:84vw;opacity:.22;right:-6%}
+}
 
-.rc-nav{
-  position:absolute;top:50%;translate:0 -50%;z-index:30;pointer-events:auto;
-  width:48px;height:48px;border-radius:50%;overflow:hidden;
-  background:#8B1E1E;
-  box-shadow:0 10px 25px -8px rgba(23,18,14,.28);
-  display:flex;align-items:center;justify-content:center;
-  cursor:pointer;transition:transform .2s ease,box-shadow .2s ease;
-}
-.rc-nav::before{
-  content:"";position:absolute;inset:0;border-radius:50%;
-  background:linear-gradient(110deg,#8B1E1E 0%,#D4AF37 50%,#8B1E1E 100%);
-  background-size:220% 100%;background-position:150% 0;
-  opacity:0;transition:opacity .3s ease,background-position .6s ease;
-}
-.rc-nav:hover{transform:scale(1.08);box-shadow:0 14px 30px -8px rgba(139,30,30,.4)}
-.rc-nav:hover::before{opacity:1;background-position:-70% 0}
-.rc-nav:active{transform:scale(.95)}
-.rc-nav-left{left:6px}
-.rc-nav-right{right:6px}
-.rc-nav svg{position:relative;z-index:2;width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+/* ---------- O QUE É O INSTITUTO HOTATE ---------- */
+.ab{position:relative;overflow:hidden;padding:0;background:var(--paper)}
+.ab-grid{display:flex;flex-direction:column}
+.ab-photo{margin:0;order:1;position:relative;height:clamp(280px,74vw,460px);overflow:hidden}
+.ab-photo img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 28%}
+.ab-copy{order:2;padding:36px max(22px,env(safe-area-inset-left,0px)) 12px}
+.ab-quote{border-left:5px solid var(--red);padding-left:clamp(18px,3vw,30px)}
+.ab-quote p{margin:0 0 1.05em;font-family:var(--display);font-weight:400;font-size:clamp(1.22rem,4.6vw,1.6rem);line-height:1.5;color:var(--ink);text-wrap:pretty}
+.ab-quote p:last-child{margin-bottom:0}
+.ab-quote strong{color:var(--red);font-weight:700}
+.ab-pillars{order:3;list-style:none;margin:0;padding:26px max(22px,env(safe-area-inset-left,0px)) 30px;display:grid;grid-template-columns:1fr 1fr;gap:18px 14px}
+.ab-pillars li{display:flex;align-items:center;gap:12px;min-height:48px}
+.ab-ic{flex:0 0 auto;width:46px;height:46px;border-radius:50%;background:var(--red);display:grid;place-items:center;box-shadow:0 8px 18px -10px rgba(101,0,0,.6)}
+.ab-ic svg{width:24px;height:24px}
+.ab-pl{font-family:var(--body);font-weight:600;font-size:.98rem;line-height:1.25;color:var(--ink)}
+.ab-side{display:contents}
+.ab-label{order:4;position:relative;color:#fff;padding:46px 22px 40px 72px;min-height:150px;display:flex;align-items:center;margin-left:0}
+.ab-brush{position:absolute;inset:0;width:100%;height:100%;color:var(--red);z-index:0;pointer-events:none}
+.ab-label-t{position:relative;z-index:1;margin:0;color:#fff;font-weight:400;line-height:1.05;text-wrap:initial}
+.ab-label-t .l1{display:block;font-family:var(--display);font-weight:500;font-size:clamp(1.1rem,4.6vw,1.4rem);letter-spacing:.01em;margin-bottom:4px}
+.ab-label-t .l2{display:block;font-family:var(--display);font-weight:800;font-size:clamp(1.9rem,8vw,2.6rem);letter-spacing:-.015em}
+.ab-brush2{order:5;position:relative;z-index:0;align-self:flex-end;width:62%;height:46px;margin:-12px 0 34px;color:var(--red);opacity:.9;pointer-events:none}
 
-.review-card{
-  flex-shrink:0;width:420px;position:relative;
-  background:#F9F9F8;border:1px solid rgba(0,0,0,.06);border-radius:18px;
-  padding:26px;box-shadow:0 18px 40px -30px rgba(23,18,14,.25);
-  transition:transform .3s cubic-bezier(.4,0,.2,1),box-shadow .3s cubic-bezier(.4,0,.2,1),border-color .3s cubic-bezier(.4,0,.2,1),opacity .3s ease,filter .3s ease;
-}
-.marquee-viewport:hover .review-card{opacity:.45;filter:grayscale(15%)}
-.marquee-viewport:hover .review-card:hover{
-  opacity:1;z-index:30;filter:none;
-  transform:translateY(-8px) scale(1.03);
-  border-color:rgba(245,158,11,.9);
-  box-shadow:0 0 0 2px rgba(245,158,11,.9),0 16px 32px -8px rgba(245,158,11,.4),0 20px 25px -5px rgba(0,0,0,.1);
-}
-.review-card .rc-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-.review-card .avatar{
-  width:44px;height:44px;border-radius:50%;flex:0 0 auto;
-  display:flex;align-items:center;justify-content:center;
-  background:#8B1E1E;color:#fff;font-weight:700;font-size:.95rem;font-family:var(--body);
-}
-.review-card .rc-name{font-weight:700;color:#141414;font-size:.96rem;line-height:1.25}
-.review-card .rc-meta{color:#71717A;font-size:.78rem;margin-top:2px}
-.review-card .rc-stars{display:flex;align-items:center;gap:8px;margin-bottom:10px}
-.review-card .rc-stars .stars{display:inline-flex;gap:1px}
-.review-card .rc-stars svg{width:14px;height:14px;fill:#F59E0B}
-.review-card .rc-stars .rc-time{color:#71717A;font-size:.78rem}
-.review-card p{color:#3A3A3A;font-size:.93rem;line-height:1.65}
+/* entrance: fade-up (staggered) + brush "painting in" */
+.ab-in{opacity:0;transform:translateY(20px);transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0) * .11s)}
+.ab.in .ab-in{opacity:1;transform:none}
+.ab-brush,.ab-brush2{clip-path:inset(0 0 0 100%);transition:clip-path 1.2s cubic-bezier(.65,0,.25,1) .15s}
+.ab.in .ab-brush,.ab.in .ab-brush2{clip-path:inset(0 0 0 0)}
+.ab.in .ab-brush2{transition-delay:.7s}
 
-@media(max-width:960px){
-  .rc-nav{display:none}
-  .review-card{width:360px;padding:22px}
-  .marquee-track{padding:0 calc((100vw - 360px) / 2)}
+@media(min-width:721px) and (max-width:1199px){.ab-photo{width:min(100%,675px);height:min(86vw,520px)}.ab-quote p{font-size:1.5rem}}
+@media(min-width:1200px){
+  .ab-grid{display:grid;grid-template-columns:30% 45% 12% 13%;min-height:clamp(540px,44vw,700px)}
+  .ab-photo{order:0;height:auto}
+  .ab-photo img{object-position:50% 22%}
+  .ab-copy{order:0;display:flex;align-items:center;padding:clamp(44px,5vw,88px) clamp(28px,3.6vw,64px)}
+  .ab-quote p{font-size:clamp(1.3rem,1.85vw,1.78rem);margin-bottom:1.15em}
+  .ab-pillars{order:0;display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,2.2vw,32px);padding:56px 8px 56px 0}
+  .ab-pillars li{gap:10px;min-height:0}
+  .ab-ic{width:42px;height:42px}
+  .ab-ic svg{width:22px;height:22px}
+  .ab-pl{font-size:clamp(.84rem,.95vw,.98rem)}
+  .ab-side{display:flex;flex-direction:column;justify-content:space-between;position:relative}
+  .ab-label{order:0;padding:0 10px 0 clamp(24px,2.1vw,34px);margin-top:clamp(36px,5vw,72px);min-height:clamp(180px,15vw,230px);width:calc(100% + 8px)}
+  .ab-label-t .l1{font-size:clamp(.8rem,.95vw,1rem)}
+  .ab-label-t .l2{font-size:clamp(1.35rem,1.9vw,2.1rem);overflow-wrap:normal}
+  .ab-brush2{position:relative;right:auto;bottom:auto;align-self:flex-end;width:118%;height:clamp(54px,5vw,76px);margin:0 -14% clamp(18px,2.2vw,34px) 0}
 }
+@media(prefers-reduced-motion:reduce){
+  .ab-in{opacity:1;transform:none;transition:none}
+  .ab-brush,.ab-brush2{clip-path:none;transition:none}
+  .tm-nav,.tm-dot::before{transition:none}
+}
+
 
 /* ---------- ESSENCE ---------- */
 .essence .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
@@ -580,131 +630,6 @@ section{padding:104px 0;position:relative}
 .essence .side p{color:var(--ink-soft);margin-bottom:16px}
 .essence .side .stamp{margin-top:22px;padding-top:20px;border-top:1px solid var(--line);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600}
 
-.essence-v2{position:relative;overflow:hidden}
-.essence-v2 .essence-block{position:relative;z-index:1;max-width:900px;margin:0 auto;text-align:center}
-
-/* organic animated brand-red waves, top-right + bottom-left */
-.essence-blob{
-  position:absolute;z-index:0;pointer-events:none;background:#8B1E1E;
-}
-.essence-blob-tr{
-  top:-150px;right:-150px;width:460px;height:460px;
-  border-radius:63% 37% 54% 46% / 55% 48% 52% 45%;
-  animation:amoebaMorphA 9s ease-in-out infinite;
-}
-.essence-blob-bl{
-  bottom:-160px;left:-180px;width:410px;height:410px;
-  border-radius:38% 62% 66% 34% / 44% 66% 34% 56%;
-  animation:amoebaMorphB 11s ease-in-out infinite;
-}
-/* full ~30%-expanded amoeba footprint only once the layout reaches --maxw (1180px),
-   where there's enough gutter for the bigger shapes not to collide with the copy */
-@media(min-width:1180px){
-  .essence-blob-tr{top:-195px;right:-195px;width:600px;height:600px}
-  .essence-blob-bl{bottom:-210px;left:-235px;width:535px;height:535px}
-}
-@keyframes amoebaMorphA{
-  0%,100%{border-radius:63% 37% 54% 46% / 55% 48% 52% 45%}
-  33%{border-radius:40% 60% 70% 30% / 47% 62% 38% 53%}
-  66%{border-radius:70% 30% 50% 50% / 30% 30% 70% 70%}
-}
-@keyframes amoebaMorphB{
-  0%,100%{border-radius:38% 62% 66% 34% / 44% 66% 34% 56%}
-  33%{border-radius:65% 35% 35% 65% / 60% 40% 60% 40%}
-  66%{border-radius:30% 70% 55% 45% / 65% 30% 70% 35%}
-}
-@media(prefers-reduced-motion:reduce){
-  .essence-blob-tr,.essence-blob-bl{animation:none}
-}
-.essence-blob-title{
-  position:absolute;top:16px;right:16px;z-index:20;
-  color:#fff;text-align:right;max-width:280px;pointer-events:none;
-}
-.essence-blob-title .line1{
-  display:block;font-family:var(--body);font-size:clamp(1.5rem,2.6vw,1.9rem);
-  font-weight:700;letter-spacing:-.01em;opacity:.9;
-}
-.essence-blob-title .line2{
-  display:block;font-family:var(--display);font-size:clamp(2.1rem,4.6vw,3.15rem);
-  font-weight:800;letter-spacing:-.02em;line-height:1.05;margin-top:4px;
-}
-@media(min-width:768px){
-  .essence-blob-title{top:32px;right:32px}
-}
-@media(max-width:640px){
-  .essence-blob-tr{width:364px;height:364px;top:-115px;right:-115px}
-  .essence-blob-bl{width:312px;height:312px;bottom:-130px;left:-145px}
-  .essence-v2 .essence-block{padding-top:160px;padding-bottom:24px}
-  .essence-copy .p3{position:relative;z-index:1}
-  .essence-copy .p3 strong{color:#141414}
-}
-
-/* volumetric 3D torii medallion: front/back faces + extruded rim, independent hover-pulse wrapper */
-.quality-seal{width:66px;height:66px;margin:0 auto 26px;perspective:900px}
-.quality-seal:hover .medallion-pulse{transform:scale(1.12)}
-.medallion-pulse{
-  width:100%;height:100%;transition:transform .5s cubic-bezier(.34,1.56,.64,1);
-  transform-style:preserve-3d;
-}
-.quality-seal-inner{
-  position:relative;width:100%;height:100%;transform-style:preserve-3d;
-  animation:spinY 8s linear infinite;
-  filter:drop-shadow(0 10px 18px rgba(0,0,0,.3));
-}
-.medallion-face{
-  position:absolute;inset:0;border-radius:50%;backface-visibility:hidden;
-  overflow:hidden;
-}
-.medallion-face svg{width:100%;height:100%;display:block}
-.medallion-front{transform:translateZ(9px)}
-.medallion-back{transform:rotateY(180deg) translateZ(9px)}
-.medallion-rim{
-  position:absolute;inset:-7px;border-radius:50%;
-  background:
-    radial-gradient(circle at 32% 26%,#F3DFA0 0%,#D4AF37 42%,#9C7423 78%,#7A5A1B 100%);
-  box-shadow:
-    inset 0 2px 3px rgba(255,255,255,.55),
-    inset 0 -3px 4px rgba(0,0,0,.4),
-    0 1px 2px rgba(0,0,0,.35);
-}
-@keyframes spinY{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
-
-.essence-copy p{
-  font-family:var(--display);font-size:clamp(1.3rem,2.2vw,1.7rem);
-  line-height:1.75;color:var(--ink);
-  text-align:justify;text-justify:inter-word;hyphens:auto;
-  max-width:42rem;margin:0 0 28px;
-}
-.essence-copy p strong{color:#8B1E1E;font-weight:600}
-.essence-copy p:hover strong{
-  background-image:linear-gradient(90deg,#8B1E1E 0%,#D4AF37 50%,#8B1E1E 100%);
-  background-size:200% auto;-webkit-background-clip:text;background-clip:text;
-  -webkit-text-fill-color:transparent;color:transparent;
-  animation:goldFoilSweep 1.2s ease-in-out;
-}
-@keyframes goldFoilSweep{
-  0%{background-position:0% 0}
-  100%{background-position:200% 0}
-}
-.essence-copy .p1{margin-right:auto}
-.essence-copy .p2{margin-left:auto;margin-right:auto}
-.essence-copy .p3{margin-left:auto;margin-right:0}
-@media(min-width:768px){
-  .quality-seal{
-    position:absolute;left:-50px;bottom:6px;top:auto;translate:none;
-    width:80px;height:100px;margin:0;
-  }
-}
-/* full ±190px stepped offsets only once the layout has reached its max-width (--maxw:1180px),
-   where the essence-block gutter is wide enough to absorb them without clipping */
-@media(min-width:1180px){
-  .quality-seal{left:-160px}
-  .essence-copy .p1{transform:translateX(-190px)}
-  .essence-copy .p3{transform:translateX(190px)}
-}
-@media(prefers-reduced-motion:reduce){
-  .quality-seal-inner{animation:none}
-}
 
 /* ---------- EIXOS — two clear cards, no overlap ---------- */
 .eixos-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
@@ -1240,177 +1165,276 @@ footer .bottom{padding-top:22px;display:flex;justify-content:space-between;flex-
   </div>
 </section>
 
-<section class="social-proof" id="depoimentos">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <div class="reviews-title-block">
-        <span class="reviews-title-line1">O QUE DIZEM</span>
-        <span class="reviews-title-line2">NOSSOS ALUNOS</span>
-      </div>
-    </div>
-    <div class="google-bar reveal">
-      <span class="stars" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-      </span>
-      <span class="score">5.0</span>
-      <span class="divider" aria-hidden="true"></span>
-      <span class="caption">Avaliação máxima no Google Reviews</span>
-      <span class="g-badge" aria-hidden="true">
-        <svg viewBox="0 0 18 18">
-          <path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844a4.14 4.14 0 0 1-1.796 2.716v2.259h2.908c1.702-1.567 2.684-3.874 2.684-6.615z"/>
-          <path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z"/>
-          <path fill="#FBBC05" d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332z"/>
-          <path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58z"/>
-        </svg>
-      </span>
-    </div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="tmStar" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></symbol>
+  <symbol id="tmBird" viewBox="0 0 64 48">
+    <path d="M16 31 3 41l5-9-8-3 15-5z" fill="#1C1C1C"/>
+    <path d="M14 29C14 19 26 12 38 14c8 1 12 6 14 10l9 2-9 3c-4 7-13 11-23 9-9-1-15-4-15-9z" fill="#1C1C1C"/>
+    <path d="M26 31c5-4 12-3 16 1-4 4-12 5-16-1z" fill="#F6F2EB" opacity=".9"/>
+    <path d="M18 29c4-4 11-5 16-2-4 5-11 6-16 2z" fill="#4F4F4F"/>
+    <circle cx="46" cy="21" r="1.7" fill="#F6F2EB"/>
+    <path d="M30 38v6M36 38v6" stroke="#1C1C1C" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+  </symbol>
+</svg>
+
+<section class="tm" id="depoimentos" aria-labelledby="tmTitle">
+  <div class="tm-sakura" aria-hidden="true">
+    <img src="/assets/hero/ink-sakura.webp" width="640" height="430" alt="" loading="lazy" decoding="async">
+    <svg class="tm-bird tm-bird-1" viewBox="0 0 64 48" focusable="false"><use href="#tmBird"/></svg>
+    <svg class="tm-bird tm-bird-2" viewBox="0 0 64 48" focusable="false"><use href="#tmBird"/></svg>
   </div>
-  <div class="reviews-marquee reveal">
-    <button class="rc-nav rc-nav-left" type="button" data-dir="-1" aria-label="Depoimento anterior">
-      <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
-    </button>
-    <div class="marquee-viewport" id="reviewsViewport">
-      <div class="marquee-track" id="reviewsTrack"></div>
-    </div>
-    <button class="rc-nav rc-nav-right" type="button" data-dir="1" aria-label="Próximo depoimento">
-      <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
-    </button>
+  <img class="tm-fuji" src="/assets/hero/ink-fuji.webp" width="1148" height="400" alt="" aria-hidden="true" loading="lazy" decoding="async">
+
+  <div class="tm-top">
+    <p class="tm-kanji" lang="ja" aria-hidden="true">生徒の声</p>
+    <h2 class="tm-title" id="tmTitle"><span class="a">O que dizem</span> <span class="b">nossos alunos</span></h2>
+    <p class="tm-rating">
+      <span class="tm-rule" aria-hidden="true"></span>
+      <span class="tm-stars" role="img" aria-label="Nota 5,0 de 5"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tmStar"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tmStar"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tmStar"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tmStar"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tmStar"/></svg></span>
+      <strong class="tm-score">5,0</strong>
+      <span class="tm-sep" aria-hidden="true">•</span>
+      <a class="tm-gl" href="https://www.google.com/maps/place/Dojo+Hotate/data=!4m2!3m1!1s0x935a39dbbdec803d:0x5c3e30bcdd22ceb9?hl=pt-BR" target="_blank" rel="noopener noreferrer">40 avaliações no Google</a>
+      <svg viewBox="0 0 18 18" aria-hidden="true" class="tm-g"><path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844a4.14 4.14 0 0 1-1.796 2.716v2.259h2.908c1.702-1.567 2.684-3.874 2.684-6.615z"/><path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332z"/><path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58z"/></svg>
+    </p>
   </div>
+
+  <div class="tm-car" role="region" aria-roledescription="carousel" aria-label="Avaliações de alunos no Google">
+    <button type="button" class="tm-nav tm-prev" aria-label="Avaliações anteriores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <div class="tm-viewport" id="tmViewport" tabindex="0" aria-label="Lista de avaliações">
+      <ul class="tm-track">
+        <li class="tm-card">
+          <div class="tm-head-row">
+            <span class="tm-av" aria-hidden="true">C</span>
+            <div class="tm-who"><strong class="tm-name">Camila Mariano</strong>
+              <span class="tm-meta"><span class="tm-st" role="img" aria-label="5 de 5 estrelas"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tmStar"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tmStar"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tmStar"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tmStar"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tmStar"/></svg></span><time class="tm-time" data-m="9">há 9 meses</time></span>
+            </div>
+          </div>
+          <p class="tm-text">“Dojo acolhedor e repleto de muito profissionalismo. Fiz aulas de kickboxing e agora estou nas aulas de defesa pessoal feminina e o trabalho no dojo vai muito além de só técnica, aprendemos confiança e disciplina com um sensei e colegas que inspiram!”</p>
+          <button type="button" class="tm-expand" hidden aria-expanded="false">Ler mais</button>
+        </li>
+        <li class="tm-card">
+          <div class="tm-head-row">
+            <span class="tm-av" aria-hidden="true">S</span>
+            <div class="tm-who"><strong class="tm-name">soso</strong>
+              <span class="tm-meta"><span class="tm-st" role="img" aria-label="5 de 5 estrelas"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tmStar"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tmStar"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tmStar"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tmStar"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tmStar"/></svg></span><time class="tm-time" data-m="10">há 10 meses</time></span>
+            </div>
+          </div>
+          <p class="tm-text">“A partir do momento em que eu entrei no Dojo Hotate eu senti que estava diante de uma grande mudança, me senti acolhida em todos os momentos e senti que tinha me encontrado naquela arte marcial. Muitas coisas passaram a fazer sentido para mim e o karatê se tornou um refugio muito grande, e com certeza sou uma pessoa melhor por causa dele. O karatê, graças ao Sensei Guilherme e a todos meus colegas de treino, foi muito bem apresentado à mim, e desde a primeira aula me apaixonei por essa arte marcial e foi algo que mudou minha vida e me apresentou um universo que hoje em dia não me vejo longe.”</p>
+          <button type="button" class="tm-expand" hidden aria-expanded="false">Ler mais</button>
+        </li>
+        <li class="tm-card">
+          <div class="tm-head-row">
+            <span class="tm-av" aria-hidden="true">C</span>
+            <div class="tm-who"><strong class="tm-name">Clara Flor</strong>
+              <span class="tm-meta"><span class="tm-st" role="img" aria-label="5 de 5 estrelas"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tmStar"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tmStar"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tmStar"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tmStar"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tmStar"/></svg></span><time class="tm-time" data-m="11">há 11 meses</time></span>
+            </div>
+          </div>
+          <p class="tm-text">“Entrei há mais de 1 ano, junto com meu irmão, e que excelente escolha! Encontrei uma família, um esporte que amo e muito mais acolhimento do que achei ser possível. Mesmo quando quis desistir, fui encorajada e apoiada, e o mesmo ocorreu com meu irmão. Os senseis são excelentes e se preocupam com cada karateca. Vale demais a pena!”</p>
+          <button type="button" class="tm-expand" hidden aria-expanded="false">Ler mais</button>
+        </li>
+        <li class="tm-card">
+          <div class="tm-head-row">
+            <span class="tm-av" aria-hidden="true">D</span>
+            <div class="tm-who"><strong class="tm-name">Davi Ramos</strong>
+              <span class="tm-meta"><span class="tm-st" role="img" aria-label="5 de 5 estrelas"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tmStar"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tmStar"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tmStar"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tmStar"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tmStar"/></svg></span><time class="tm-time" data-m="11">há 11 meses</time></span>
+            </div>
+          </div>
+          <p class="tm-text">“Comecei no karatê com 8 anos de idade. Fui recebido com muito carinho, muita atenção e dedicação de todos. O dojo se tornou minha segunda família. Hoje com 7 anos de karatê, pude desenvolver áreas da minha vida e caráter, que são fundamentais. Ganhei amigos que faço questão de levar para o resto da minha vida!!! Agradeço eternamente aos meus senseis: Sensei Guilherme, Sensei Gabriel, Sensei Gabi e a mais nova sensei do dojo, Sensei Giovana. Obrigado pelo apoio de todos!!!!”</p>
+          <button type="button" class="tm-expand" hidden aria-expanded="false">Ler mais</button>
+        </li>
+        <li class="tm-card">
+          <div class="tm-head-row">
+            <span class="tm-av" aria-hidden="true">J</span>
+            <div class="tm-who"><strong class="tm-name">Janaisa Marafon</strong>
+              <span class="tm-meta"><span class="tm-st" role="img" aria-label="5 de 5 estrelas"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tmStar"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tmStar"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tmStar"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tmStar"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tmStar"/></svg></span><time class="tm-time" data-m="15">há 1 ano</time></span>
+            </div>
+          </div>
+          <p class="tm-text">“Valeu a pena matricular meus filhos! Equipe familiar cheia de virtudes! Profissionais que dão bom exemplo e fazem a diferença, não apenas no tatame, mas na formação integral dos alunos! Nota dez!!!”</p>
+          <button type="button" class="tm-expand" hidden aria-expanded="false">Ler mais</button>
+        </li>
+        <li class="tm-card">
+          <div class="tm-head-row">
+            <span class="tm-av" aria-hidden="true">F</span>
+            <div class="tm-who"><strong class="tm-name">Filipe Marafon</strong>
+              <span class="tm-meta"><span class="tm-st" role="img" aria-label="5 de 5 estrelas"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tmStar"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tmStar"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tmStar"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tmStar"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tmStar"/></svg></span><time class="tm-time" data-m="15">há 1 ano</time></span>
+            </div>
+          </div>
+          <p class="tm-text">“Fui levar meu filho para iniciar na arte marcial, fiz a aula experimental de Karatê e entramos juntos. Desde então, estamos aprendendo cada vez mais, com o Dojo que é uma família. Na sequência, um sobrinho e uma sobrinha vieram fazer parte do Dojo. Respeito, disciplina e alegria fazem parte da filosofia do nosso Dojo. Obrigado pelos ensinamentos e acolhimento! Oss!!”</p>
+          <button type="button" class="tm-expand" hidden aria-expanded="false">Ler mais</button>
+        </li>
+        <li class="tm-card">
+          <div class="tm-head-row">
+            <span class="tm-av" aria-hidden="true">A</span>
+            <div class="tm-who"><strong class="tm-name">Alan Sampaio da Cruz</strong>
+              <span class="tm-meta"><span class="tm-st" role="img" aria-label="5 de 5 estrelas"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tmStar"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tmStar"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tmStar"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tmStar"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tmStar"/></svg></span><time class="tm-time" data-m="28">há 2 anos</time></span>
+            </div>
+          </div>
+          <p class="tm-text">“A equipe é fantástica. O atendimento é qualificado, atencioso e humanizado. Recomendo.”</p>
+          <button type="button" class="tm-expand" hidden aria-expanded="false">Ler mais</button>
+        </li>
+        <li class="tm-card">
+          <div class="tm-head-row">
+            <span class="tm-av" aria-hidden="true">J</span>
+            <div class="tm-who"><strong class="tm-name">Juliana Garcia</strong>
+              <span class="tm-meta"><span class="tm-st" role="img" aria-label="5 de 5 estrelas"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tmStar"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tmStar"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tmStar"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tmStar"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tmStar"/></svg></span><time class="tm-time" data-m="40">há 3 anos</time></span>
+            </div>
+          </div>
+          <p class="tm-text">“É um excelente dojo. Espaço dispõe de algumas lutas e com uma ótimo infraestrutura. Todos extremamente gentis e prestativos. O preço é bem acessível. Meu filho faz karatê e adora. A metodologia de ensino é estimulante e envolvente.”</p>
+          <button type="button" class="tm-expand" hidden aria-expanded="false">Ler mais</button>
+        </li>
+      </ul>
+    </div>
+    <button type="button" class="tm-nav tm-next" aria-label="Próximas avaliações"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+  </div>
+  <div class="tm-dots" id="tmDots" role="group" aria-label="Páginas de avaliações"></div>
+  <p class="tm-more"><a href="https://www.google.com/maps/place/Dojo+Hotate/data=!4m2!3m1!1s0x935a39dbbdec803d:0x5c3e30bcdd22ceb9?hl=pt-BR" target="_blank" rel="noopener noreferrer">Ver todas as avaliações no Google <span aria-hidden="true">→</span></a></p>
 </section>
 
 
 <script>
 (function () {
-  var reviews = [
-    { name: "Alan Sampaio da Cruz", badge: "Local Guide · 13 avaliações", time: "2 anos atrás", rating: 5, text: "A equipe é fantástica. O atendimento é qualificado, atencioso e humanizado. Recomendo." },
-    { name: "Juliana Garcia", badge: "Local Guide · 158 avaliações · 90 fotos", time: "3 anos atrás", rating: 5, text: "É um excelente dojo. Espaço dispõe de algumas lutas e com uma ótimo infraestrutura. Todos extremamente gentis e prestativos. O preço é bem acessível. Meu filho faz karatê e adora. A metodologia de ensino é estimulante e envolvente." },
-    { name: "Janaisa Marafon", badge: "5 avaliações", time: "11 meses atrás", rating: 5, text: "Valeu a pena matricular meus filhos! Equipe familiar cheia de virtudes! Profissionais que dão bom exemplo e fazem a diferença, não apenas no tatame, mas na formação integral dos alunos! Nota dez!!!" },
-    { name: "Filipe Marafon", badge: "12 avaliações", time: "11 meses atrás", rating: 5, text: "Fui levar meu filho para iniciar na arte marcial, fiz a aula experimental de Karatê e entramos juntos. Desde então, estamos aprendendo cada vez mais, com o Dojo que é uma família. Na sequência, um sobrinho e uma sobrinha vieram fazer parte do Dojo. Respeito, disciplina e alegria fazem parte da filosofia do nosso Dojo. Obrigado pelos ensinamentos e acolhimento! Oss!!" },
-    { name: "Clara Flor", badge: "4 avaliações", time: "7 meses atrás", rating: 5, text: "Entrei há mais de 1 ano, junto com meu irmão, e que excelente escolha! Encontrei uma família, um esporte que amo e muito mais acolhimento do que achei ser possível. Mesmo quando quis desistir, fui encorajada e apoiada, e o mesmo ocorreu com meu irmão. Os senseis são excelentes e se preocupam com cada karateca. Vale demais a pena!" },
-    { name: "Davi Ramos", badge: "1 avaliação", time: "7 meses atrás", rating: 5, text: "Comecei no karatê com 8 anos de idade. Fui recebido com muito carinho, muita atenção e dedicação de todos. O dojo se tornou minha segunda família. Hoje com 7 anos de karatê, pude desenvolver áreas da minha vida e caráter, que são fundamentais. Ganhei amigos que faço questão de levar para o resto da minha vida!!! Agradeço eternamente aos meus senseis: Sensei Guilherme, Sensei Gabriel, Sensei Gabi e a mais nova sensei do dojo, Sensei Giovana. Obrigado pelo apoio de todos!!!!" },
-    { name: "Camila Mariano", badge: "12 avaliações · 3 fotos", time: "5 meses atrás", rating: 5, text: "Dojo acolhedor e repleto de muito profissionalismo. Fiz aulas de kickboxing e agora estou nas aulas de defesa pessoal feminina e o trabalho no dojo vai muito além de só técnica, aprendemos confiança e disciplina com um sensei e colegas que inspiram!" },
-    { name: "soso", badge: "3 avaliações", time: "6 meses atrás", rating: 5, text: "A partir do momento em que eu entrei no Dojo Hotate eu senti que estava diante de uma grande mudança, me senti acolhida em todos os momentos e senti que tinha me encontrado naquela arte marcial. Muitas coisas passaram a fazer sentido para mim e o karatê se tornou um refugio muito grande, e com certeza sou uma pessoa melhor por causa dele. O karatê, graças ao Sensei Guilherme e a todos meus colegas de treino, foi muito bem apresentado à mim, e desde a primeira aula me apaixonei por essa arte marcial e foi algo que mudou minha vida e me apresentou um universo que hoje em dia não me vejo longe." }
-  ];
+  var root = document.getElementById('depoimentos');
+  if (!root) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var vp = document.getElementById('tmViewport');
+  var cards = Array.prototype.slice.call(root.querySelectorAll('.tm-card'));
+  var prevB = root.querySelector('.tm-prev'), nextB = root.querySelector('.tm-next');
+  var dotsEl = document.getElementById('tmDots');
+  var car = root.querySelector('.tm-car');
 
-  var STAR_PATH = 'M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z';
+  /* "há N meses" stays true over time: base months were captured on 2026-12-11 */
+  var SNAP = new Date(2026, 11, 11), now = new Date();
+  var diff = (now.getFullYear() - SNAP.getFullYear()) * 12 + now.getMonth() - SNAP.getMonth() - (now.getDate() < SNAP.getDate() ? 1 : 0);
+  if (diff < 0) diff = 0;
+  root.querySelectorAll('[data-m]').forEach(function (el) {
+    var m = parseInt(el.getAttribute('data-m'), 10) + diff;
+    el.textContent = m < 12 ? (m <= 1 ? 'há 1 mês' : 'há ' + m + ' meses') : (m < 24 ? 'há 1 ano' : 'há ' + Math.floor(m / 12) + ' anos');
+  });
 
-  function initials(name) {
-    var parts = name.trim().split(/\s+/);
-    if (parts.length === 1) return parts[0].charAt(0).toUpperCase();
-    return (parts[0].charAt(0) + parts[1].charAt(0)).toUpperCase();
+  /* "Ler mais" only where the text is actually clamped */
+  function checkClamp() {
+    cards.forEach(function (c) {
+      var t = c.querySelector('.tm-text'), b = c.querySelector('.tm-expand');
+      if (c.classList.contains('open')) { b.hidden = false; return; }
+      b.hidden = !(t.scrollHeight > t.clientHeight + 2);
+    });
   }
-
-  function starsHtml(n) {
-    var out = '';
-    for (var i = 0; i < n; i++) {
-      out += '<svg viewBox="0 0 24 24"><path d="' + STAR_PATH + '"/></svg>';
-    }
-    return out;
-  }
-
-  function cardHtml(r) {
-    return (
-      '<div class="review-card">' +
-        '<div class="rc-head">' +
-          '<div class="avatar">' + initials(r.name) + '</div>' +
-          '<div>' +
-            '<div class="rc-name">' + r.name + '</div>' +
-            '<div class="rc-meta">' + r.badge + '</div>' +
-          '</div>' +
-        '</div>' +
-        '<div class="rc-stars"><span class="stars">' + starsHtml(r.rating) + '</span><span class="rc-time">' + r.time + '</span></div>' +
-        '<p>' + r.text + '</p>' +
-      '</div>'
-    );
-  }
-
-  var track = document.getElementById('reviewsTrack');
-  if (!track) return;
-  var cardsHtml = reviews.map(cardHtml).join('');
-  track.innerHTML = cardsHtml + '<div aria-hidden="true" style="display:contents">' + cardsHtml + '</div>';
-
-  var viewport = document.getElementById('reviewsViewport');
-  if (!viewport) return;
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var paused = false;
-  var resumeTimer = null;
-
-  function autoTick() {
-    if (!paused && !reduceMotion) {
-      var half = viewport.scrollWidth / 2;
-      if (half > 0) {
-        viewport.scrollLeft += 0.5;
-        if (viewport.scrollLeft >= half) viewport.scrollLeft -= half;
-      }
-    }
-    requestAnimationFrame(autoTick);
-  }
-  requestAnimationFrame(autoTick);
-
-  viewport.addEventListener('mouseenter', function () { paused = true; });
-  viewport.addEventListener('mouseleave', function () { paused = false; });
-
-  document.querySelectorAll('.rc-nav').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var dir = parseInt(btn.getAttribute('data-dir'), 10);
-      paused = true;
-      viewport.scrollBy({ left: dir * 420, behavior: 'smooth' });
-      clearTimeout(resumeTimer);
-      resumeTimer = setTimeout(function () { paused = false; }, 2200);
+  cards.forEach(function (c) {
+    var b = c.querySelector('.tm-expand');
+    b.addEventListener('click', function () {
+      var open = c.classList.toggle('open');
+      b.textContent = open ? 'Ler menos' : 'Ler mais';
+      b.setAttribute('aria-expanded', String(open));
+      if (!open) checkClamp();
     });
   });
+
+  var per = 1, pitch = 1, pages = 1, cur = 0;
+  function maxScroll() { return Math.max(0, vp.scrollWidth - vp.clientWidth); }
+  function measure() {
+    var cs = getComputedStyle(vp);
+    var inner = vp.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    pitch = cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : cards[0].offsetWidth;
+    var gap = pitch - cards[0].offsetWidth;
+    per = Math.max(1, Math.floor((inner + gap + 2) / pitch));
+    var n = Math.max(1, Math.ceil(cards.length / per));
+    if (n !== pages || dotsEl.children.length !== n) {
+      pages = n;
+      dotsEl.innerHTML = '';
+      for (var i = 0; i < n; i++) {
+        var d = document.createElement('button');
+        d.type = 'button'; d.className = 'tm-dot'; d.setAttribute('aria-label', 'Ir para a página ' + (i + 1) + ' de ' + n);
+        (function (k) { d.addEventListener('click', function () { go(k); restart(); }); })(i);
+        dotsEl.appendChild(d);
+      }
+    }
+    dotsEl.style.display = pages > 1 ? '' : 'none';
+    mark();
+  }
+  function page() {
+    if (vp.scrollLeft >= maxScroll() - 2) return pages - 1;
+    return Math.min(pages - 1, Math.round(vp.scrollLeft / (per * pitch)));
+  }
+  function mark() {
+    cur = page();
+    Array.prototype.forEach.call(dotsEl.children, function (d, i) {
+      d.classList.toggle('is-active', i === cur);
+      if (i === cur) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+    });
+  }
+  function go(p) {
+    p = (p + pages) % pages;
+    vp.scrollTo({ left: Math.min(p * per * pitch, maxScroll()), behavior: reduce ? 'auto' : 'smooth' });
+  }
+  var raf = 0;
+  vp.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; mark(); }); }, { passive: true });
+  prevB.addEventListener('click', function () { go(cur - 1); restart(); });
+  nextB.addEventListener('click', function () { go(cur + 1); restart(); });
+  vp.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { go(cur + 1); restart(); e.preventDefault(); }
+    if (e.key === 'ArrowLeft') { go(cur - 1); restart(); e.preventDefault(); }
+  });
+
+  /* autoplay: ~6s per page; pauses on hover / touch / focus / offscreen / hidden tab; never with reduced motion */
+  var timer = null, hold = 0, visible = false;
+  function stop() { if (timer) { clearInterval(timer); timer = null; } }
+  function restart() { stop(); if (!reduce && hold === 0 && visible && !document.hidden && pages > 1) timer = setInterval(function () { go(cur + 1); }, 6000); }
+  car.addEventListener('mouseenter', function () { hold++; stop(); });
+  car.addEventListener('mouseleave', function () { hold = Math.max(0, hold - 1); restart(); });
+  car.addEventListener('focusin', function () { hold++; stop(); });
+  car.addEventListener('focusout', function () { hold = Math.max(0, hold - 1); restart(); });
+  var tr = null;
+  car.addEventListener('touchstart', function () { clearTimeout(tr); hold++; stop(); }, { passive: true });
+  var te = function () { tr = setTimeout(function () { hold = Math.max(0, hold - 1); restart(); }, 3000); };
+  car.addEventListener('touchend', te, { passive: true });
+  car.addEventListener('touchcancel', te, { passive: true });
+  document.addEventListener('visibilitychange', restart);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; restart(); }, { threshold: .25 }).observe(car);
+  } else { visible = true; }
+
+  var rt = null;
+  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { measure(); checkClamp(); }, 120); });
+  window.addEventListener('load', function () { measure(); checkClamp(); });
+  measure(); checkClamp();
 })();
 </script>
 
-<section class="essence essence-v2 on-white" id="instituto">
-  <div class="essence-blob essence-blob-tr" aria-hidden="true"></div>
-  <div class="essence-blob essence-blob-bl" aria-hidden="true"></div>
-  <div class="essence-blob-title">
-    <span class="line1">— O que é o</span>
-    <span class="line2">Instituto Hotate</span>
-  </div>
-  <div class="wrap">
-    <div class="essence-block reveal">
-      <div class="quality-seal" aria-hidden="true">
-        <div class="medallion-pulse">
-          <div class="quality-seal-inner" id="torriMedallion">
-            <div class="medallion-rim" id="medallionRim"></div>
-            <div class="medallion-face medallion-front">
-              <svg viewBox="0 0 100 100">
-                <circle cx="50" cy="50" r="50" fill="#8B1E1E"/>
-                <g fill="#D4AF37">
-                  <rect x="28" y="38" width="6" height="30" rx="1"/>
-                  <rect x="66" y="38" width="6" height="30" rx="1"/>
-                  <rect x="24" y="48" width="52" height="4" rx="1"/>
-                  <rect x="20" y="34" width="60" height="5" rx="1.5"/>
-                  <rect x="26" y="28" width="48" height="4" rx="1"/>
-                </g>
-              </svg>
-            </div>
-            <div class="medallion-face medallion-back">
-              <svg viewBox="0 0 100 100">
-                <circle cx="50" cy="50" r="50" fill="#8B1E1E"/>
-                <g fill="#D4AF37">
-                  <rect x="28" y="38" width="6" height="30" rx="1"/>
-                  <rect x="66" y="38" width="6" height="30" rx="1"/>
-                  <rect x="24" y="48" width="52" height="4" rx="1"/>
-                  <rect x="20" y="34" width="60" height="5" rx="1.5"/>
-                  <rect x="26" y="28" width="48" height="4" rx="1"/>
-                </g>
-              </svg>
-            </div>
-          </div>
-        </div>
+<section class="ab" id="instituto" aria-labelledby="abTitle">
+  <div class="ab-grid">
+    <figure class="ab-photo ab-in" style="--i:0">
+      <img src="/assets/about/dojo-torii-675.webp" srcset="/assets/about/dojo-torii-480.webp 480w, /assets/about/dojo-torii-675.webp 675w" sizes="(max-width:1199px) 100vw, 30vw" width="675" height="900" loading="lazy" decoding="async" alt="Três faixas-pretas do Instituto Hotate de karategi, diante do painel com o torii vermelho do dojo">
+    </figure>
+
+    <div class="ab-copy">
+      <div class="ab-quote">
+        <p class="ab-in" style="--i:1">O <strong>Instituto Hotate</strong> nasceu para servir à comunidade.</p>
+        <p class="ab-in" style="--i:2">Um só lugar onde se encontra tudo para a sua família se desenvolver <strong>física e mentalmente</strong>!</p>
+        <p class="ab-in" style="--i:3">Trabalhamos com <strong>metodologia própria e eficiente</strong>, construída com estudo sólido e conduzida por <strong>profissionais especializados</strong>, e anos de experiência!</p>
       </div>
-      <div class="essence-copy">
-        <p class="p1">O <strong>Instituto Hotate</strong> nasceu para servir a comunidade. Um só lugar onde se encontra tudo para a sua família se desenvolver <strong>física e mentalmente</strong>!</p>
-        <p class="p2">Trabalhamos com <strong>metodologia própria e eficiente</strong>, construída com estudo sólido e conduzido por <strong>profissionais especializados</strong>, e anos de experiência!</p>
-        <p class="p3">Onde sua família encontra <strong>Educação, Qualidade, Competência e Propósito!</strong></p>
+    </div>
+
+    <ul class="ab-pillars" aria-label="Pilares do Instituto Hotate">
+        <li class="ab-in" style="--i:4"><span class="ab-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/><path d="M22 9v6"/></svg></span><span class="ab-pl">Educação</span></li>
+        <li class="ab-in" style="--i:5"><span class="ab-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-8-4.7-8-10.2A4.3 4.3 0 0 1 8.3 6c1.6 0 2.9.8 3.7 2 .8-1.2 2.1-2 3.7-2A4.3 4.3 0 0 1 20 10.3c0 5.5-8 10.2-8 10.2z"/><path d="M3.5 12.5h4l1.5-3 2.5 6 2-4 1 1h6"/></svg></span><span class="ab-pl">Qualidade de Vida</span></li>
+        <li class="ab-in" style="--i:6"><span class="ab-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16"/><path d="M7.5 15.5l4-4 3 3L20 8"/><path d="M15 8h5v5"/></svg></span><span class="ab-pl">Competência</span></li>
+        <li class="ab-in" style="--i:7"><span class="ab-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3" fill="#fff"/></svg></span><span class="ab-pl">Propósito</span></li>
+    </ul>
+
+    <div class="ab-side">
+      <div class="ab-label">
+        <svg class="ab-brush" viewBox="0 0 260 240" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <defs><filter id="abRough" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".035 .09" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="14" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+          <g filter="url(#abRough)" fill="currentColor">
+            <path d="M34 44C72 12 150 18 214 8L270 4V236C196 232 112 228 52 214 18 168 8 96 34 44z"/>
+            <path opacity=".5" d="M20 120C40 100 80 104 110 118 80 140 40 146 20 120z"/>
+          </g>
+        </svg>
+        <h2 class="ab-label-t" id="abTitle"><span class="l1 ab-in" style="--i:2">— O que é o</span><span class="l2 ab-in" style="--i:3">Instituto Hotate</span></h2>
       </div>
+      <svg class="ab-brush2" viewBox="0 0 440 96" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <g filter="url(#abRough)" fill="currentColor"><path d="M10 58C74 26 160 20 262 32c74 8 136 0 178-18-12 28-36 48-92 56C254 84 122 88 10 58z"/></g>
+      </svg>
     </div>
   </div>
 </section>
@@ -1626,6 +1650,8 @@ footer .bottom{padding-top:22px;display:flex;justify-content:space-between;flex-
     entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
   }, {threshold:.16, rootMargin:'0px 0px -60px 0px'});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  const abIo = new IntersectionObserver((es)=>{ es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); abIo.unobserve(e.target); } }); }, {threshold:.18});
+  document.querySelectorAll('.ab').forEach(el=>abIo.observe(el));
 
   const valIo = new IntersectionObserver((entries)=>{
     entries.forEach((e,i)=>{ if(e.isIntersecting){ setTimeout(()=> e.target.classList.add('in'), i*90); valIo.unobserve(e.target); } });
