@@ -743,28 +743,110 @@ section{padding:104px 0;position:relative}
   .dm-card:hover .dm-photo{transform:none}
 }
 
-/* ---------- CTA ---------- */
-.cta-band{
-  background:linear-gradient(135deg,rgba(139,30,30,.95) 0%,rgba(139,30,30,.7) 40%,rgba(20,20,20,.85) 100%);
-  color:var(--white);text-align:center;padding:170px 0;
+/* ---------- CTA "primeira experiência" (faixa escura) ---------- */
+:root{--carmim-claro:#D23B36;--washi:#F6F2EB}
+.ct{position:relative;overflow:hidden;background:#130b07;color:var(--white);padding:0;isolation:isolate}
+.ct-deco{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.ct-l{position:absolute;top:0;height:100%;aspect-ratio:500/294;left:min(0px,calc((100vw - 1440px) * .16));
+  -webkit-mask-image:linear-gradient(90deg,#000 62%,transparent 100%);mask-image:linear-gradient(90deg,#000 62%,transparent 100%)}
+.ct-l img,.ct-r{width:100%;height:100%;object-fit:cover}
+.ct-r{position:absolute;top:0;right:0;height:100%;width:auto;aspect-ratio:398/294;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 38%);mask-image:linear-gradient(90deg,transparent 0,#000 38%)}
+.ct-glow{position:absolute;left:49%;top:51%;width:56%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle,rgba(255,187,92,.55) 0%,rgba(255,150,60,.22) 40%,transparent 70%);
+  mix-blend-mode:screen;opacity:.35}
+.ct.in .ct-glow{animation:ctGlow 4.8s ease-in-out infinite alternate}
+@keyframes ctGlow{from{opacity:.2;transform:translate(-50%,-50%) scale(.97)}to{opacity:.62;transform:translate(-50%,-50%) scale(1.04)}}
+.ct-in{margin-left:37.5%;max-width:640px;min-height:340px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:46px 24px 46px 0}
+.ct-in h2{color:var(--white);font-family:var(--display);font-weight:600;font-size:clamp(1.85rem,2.9vw,2.75rem);line-height:1.15;margin:0;text-shadow:0 2px 14px rgba(0,0,0,.5)}
+.ct-l1,.ct-l2{display:block}
+.ct-l2{color:var(--carmim-claro);font-weight:800}
+.ct-l2::after{content:"";display:inline-block;width:clamp(34px,10vw,146px);height:4px;margin-left:18px;vertical-align:.24em;
+  background:var(--carmim-claro);clip-path:polygon(0 30%,18% 8%,62% 22%,100% 45%,100% 55%,60% 80%,16% 100%,0 70%)}
+.ct-in p{margin:16px 0 0;max-width:54ch;color:#fff;font-size:clamp(1rem,1.2vw,1.1rem);line-height:1.55;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.ct-in p strong{font-weight:700}
+.ct-actions{display:flex;flex-wrap:wrap;gap:20px;margin-top:24px}
+.ct-btn{display:inline-flex;align-items:center;justify-content:center;gap:11px;min-height:54px;min-width:260px;padding:12px 26px;border-radius:8px;
+  font-weight:700;font-size:1rem;text-decoration:none;color:#fff;border:1.5px solid transparent;transition:background .25s,transform .25s,border-color .25s}
+.ct-btn svg{width:22px;height:22px;flex:0 0 auto}
+.ct-btn-wa{background:var(--red)}
+.ct-btn-wa:hover{background:#A90F0F;color:#fff;transform:translateY(-2px)}
+.ct-btn-wa svg{fill:currentColor}
+.ct-btn-map{border-color:rgba(255,255,255,.85);background:rgba(0,0,0,.18)}
+.ct-btn-map:hover{background:rgba(255,255,255,.12);color:#fff;transform:translateY(-2px)}
+.ct-btn-map svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ct-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.ct-in>*{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.ct.in .ct-in>*{opacity:1;transform:none}
+.ct.in .ct-in>:nth-child(2){transition-delay:.1s}
+.ct.in .ct-in>:nth-child(3){transition-delay:.2s}
+@media(max-width:900px){
+  .ct-l{height:232px;left:-58px;
+    -webkit-mask-image:linear-gradient(90deg,#000 58%,transparent 96%),linear-gradient(180deg,#000 68%,transparent 100%);
+    mask-image:linear-gradient(90deg,#000 58%,transparent 96%),linear-gradient(180deg,#000 68%,transparent 100%);
+    -webkit-mask-composite:source-in;mask-composite:intersect}
+  .ct-r{height:232px;right:-52px;opacity:.6;
+    -webkit-mask-image:linear-gradient(90deg,transparent 4%,#000 50%),linear-gradient(180deg,#000 62%,transparent 100%);
+    mask-image:linear-gradient(90deg,transparent 4%,#000 50%),linear-gradient(180deg,#000 62%,transparent 100%);
+    -webkit-mask-composite:source-in;mask-composite:intersect}
+  .ct-in{margin:0 auto;max-width:620px;min-height:0;align-items:center;text-align:center;padding:236px 24px 52px}
+  .ct-actions{justify-content:center}
+  .ct-l2::after{width:34px;margin-left:12px}
 }
-.cta-band h2{color:var(--white);font-weight:800;font-size:clamp(1.9rem,3.8vw,2.8rem);max-width:18ch;margin:0 auto 16px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
-.cta-band p{max-width:52ch;margin:0 auto 30px;color:#f5f5f5;font-weight:500;font-size:clamp(1.05rem,1.6vw,1.2rem)}
-.cta-band .btn-primary{background:var(--white);color:var(--red-deep)}
-.cta-band .btn-primary:hover{background:var(--paper);color:var(--red-deep)}
-.cta-band .btn-ghost{border-color:rgba(255,255,255,.5);color:var(--white)}
-.cta-band .btn-ghost:hover{border-color:var(--white)}
-.cta-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+@media(max-width:560px){
+  .ct-actions{flex-direction:column;gap:14px;align-self:stretch}
+  .ct-btn{width:100%;min-width:0;min-height:56px}
+}
+@media(max-width:374px){.ct-l2::after{display:none}}
 
-/* ---------- LOCATION ---------- */
-.local .grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
-.local ul{list-style:none;margin-top:24px}
-.local ul li{padding:13px 0;border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:flex-start}
-.local ul li .k{font-family:var(--mincho);color:var(--red);flex:0 0 auto;font-size:1.05rem;margin-top:1px}
-.local ul li b{display:block;font-weight:600}
-.local ul li span{color:var(--ink-soft);font-size:.94rem}
-.map-card{aspect-ratio:4/3;border-radius:2px;background:var(--paper);border:1px solid var(--line);position:relative;overflow:hidden}
-.map-card svg{position:absolute;inset:0;width:100%;height:100%}
+/* ---------- ONDE ESTAMOS ---------- */
+.lc{position:relative;overflow:hidden;background:var(--washi);isolation:isolate;padding:64px 0 72px}
+.lc::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.42;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40'%3E%3Cg fill='%23F6F2EB' stroke='%23B5A691' stroke-width='1'%3E%3Ccircle cx='40' cy='0' r='39'/%3E%3Ccircle cx='40' cy='0' r='30'/%3E%3Ccircle cx='40' cy='0' r='21'/%3E%3Ccircle cx='40' cy='0' r='12'/%3E%3Ccircle cx='0' cy='20' r='39'/%3E%3Ccircle cx='0' cy='20' r='30'/%3E%3Ccircle cx='0' cy='20' r='21'/%3E%3Ccircle cx='0' cy='20' r='12'/%3E%3Ccircle cx='80' cy='20' r='39'/%3E%3Ccircle cx='80' cy='20' r='30'/%3E%3Ccircle cx='80' cy='20' r='21'/%3E%3Ccircle cx='80' cy='20' r='12'/%3E%3Ccircle cx='40' cy='40' r='39'/%3E%3Ccircle cx='40' cy='40' r='30'/%3E%3Ccircle cx='40' cy='40' r='21'/%3E%3Ccircle cx='40' cy='40' r='12'/%3E%3Ccircle cx='0' cy='60' r='39'/%3E%3Ccircle cx='0' cy='60' r='30'/%3E%3Ccircle cx='0' cy='60' r='21'/%3E%3Ccircle cx='0' cy='60' r='12'/%3E%3Ccircle cx='80' cy='60' r='39'/%3E%3Ccircle cx='80' cy='60' r='30'/%3E%3Ccircle cx='80' cy='60' r='21'/%3E%3Ccircle cx='80' cy='60' r='12'/%3E%3C/g%3E%3C/svg%3E");
+  -webkit-mask-image:radial-gradient(440px 340px at 100% 0,#000 20%,transparent 72%),radial-gradient(420px 260px at 0 100%,#000 20%,transparent 72%),radial-gradient(520px 260px at 100% 100%,#000 10%,transparent 72%);
+  mask-image:radial-gradient(440px 340px at 100% 0,#000 20%,transparent 72%),radial-gradient(420px 260px at 0 100%,#000 20%,transparent 72%),radial-gradient(520px 260px at 100% 100%,#000 10%,transparent 72%)}
+.lc-wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.14fr);
+  grid-template-areas:"head photo" "list photo" "btn photo";column-gap:40px;align-content:center;align-items:center}
+.lc-head{grid-area:head}
+.lc-eyebrow{display:flex;align-items:center;gap:16px;margin:0 0 10px;color:var(--red);font-size:.82rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.lc-eyebrow::before{content:"";width:32px;height:2px;background:var(--red)}
+.lc-head h2{margin:0;font-family:var(--display);font-weight:700;color:var(--black);font-size:clamp(1.9rem,3.2vw,2.6rem);line-height:1.14}
+.lc-head h2 strong{color:var(--red);font-weight:800;white-space:nowrap}
+.lc-list{grid-area:list;list-style:none;margin:16px 0 0;padding:0}
+.lc-list li{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:center;column-gap:14px;padding:13px 0}
+.lc-list li+li{border-top:1px solid rgba(33,29,25,.14)}
+.lc-ico{width:30px;height:30px;justify-self:center;fill:none;stroke:var(--red);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lc-ico.lc-ico-fill{fill:var(--red);stroke:none;width:28px;height:28px}
+.lc-list b{display:block;color:var(--black);font-weight:700;font-size:1rem}
+.lc-list p{margin:2px 0 0;color:var(--ink-soft);font-size:.94rem;line-height:1.5}
+.lc-list a{color:inherit;text-decoration:underline;text-decoration-color:rgba(146,0,0,.45);text-underline-offset:3px}
+.lc-list a:hover{color:var(--red)}
+.lc-btn{grid-area:btn;justify-self:start;display:inline-flex;align-items:center;justify-content:center;gap:11px;min-height:54px;margin-top:18px;padding:12px 30px;border-radius:8px;
+  background:var(--red);color:#fff;font-weight:700;text-decoration:none;transition:background .25s,transform .25s}
+.lc-btn:hover{background:var(--red-deep);color:#fff;transform:translateY(-2px)}
+.lc-btn svg{width:20px;height:20px;fill:currentColor}
+.lc-photo{grid-area:photo;margin:0;border-radius:14px;overflow:hidden;box-shadow:0 26px 48px -26px rgba(33,29,25,.45),0 4px 14px rgba(33,29,25,.1)}
+.lc-photo img{width:100%;height:auto;aspect-ratio:900/570;object-fit:cover}
+.lc-head,.lc-photo,.lc-list li,.lc-btn{opacity:0;translate:0 20px;transition:opacity .65s ease,translate .65s cubic-bezier(.2,.7,.2,1),background .25s,transform .25s}
+.lc.in .lc-head,.lc.in .lc-photo,.lc.in .lc-list li,.lc.in .lc-btn{opacity:1;translate:0 0}
+.lc.in .lc-photo{transition-delay:.1s}
+.lc.in .lc-list li:nth-child(1){transition-delay:.12s}
+.lc.in .lc-list li:nth-child(2){transition-delay:.22s}
+.lc.in .lc-list li:nth-child(3){transition-delay:.32s}
+.lc.in .lc-list li:nth-child(4){transition-delay:.42s}
+.lc.in .lc-btn{transition-delay:.5s,.5s,0s,0s}
+@media(max-width:900px){
+  .lc{padding:52px 0 60px}
+  .lc::before{opacity:.34;-webkit-mask-image:radial-gradient(230px 170px at 100% 0,#000 15%,transparent 72%),radial-gradient(210px 130px at 0 100%,#000 15%,transparent 72%),radial-gradient(230px 130px at 100% 100%,#000 10%,transparent 72%);mask-image:radial-gradient(230px 170px at 100% 0,#000 15%,transparent 72%),radial-gradient(210px 130px at 0 100%,#000 15%,transparent 72%),radial-gradient(230px 130px at 100% 100%,#000 10%,transparent 72%)}
+  .lc-wrap{display:flex;flex-direction:column;align-items:stretch;max-width:600px;padding:0 24px}
+  .lc-photo{order:0;margin-top:24px}
+  .lc-list{margin-top:14px}
+  .lc-btn{justify-self:stretch;width:100%;min-height:56px}
+}
+@media(prefers-reduced-motion:reduce){
+  .ct-in>*,.lc-head,.lc-photo,.lc-list li,.lc-btn{opacity:1;transform:none;translate:none;transition:none}
+  .ct.in .ct-glow{animation:none}
+  .ct-btn:hover,.lc-btn:hover{transform:none}
+}
 .ph-field{color:var(--gold);border-bottom:1px dotted var(--gold-soft)}
 
 /* ---------- FOOTER (the one deliberate dark block) ---------- */
@@ -903,7 +985,7 @@ footer .bottom{padding-top:22px;display:flex;justify-content:space-between;flex-
   .hi-sakura{top:var(--nav-h);width:clamp(120px,36vw,200px);z-index:2;opacity:.92}
   .hi-fuji{left:-12%;top:auto;bottom:10%;width:130%;opacity:.2}
   .hi-pines{width:78%;opacity:.35}
-  .essence .grid,.local .grid{grid-template-columns:1fr}
+  .essence .grid{grid-template-columns:1fr}
   .eixos-grid{grid-template-columns:1fr}
   section{padding:76px 0}
   footer.foot .wrap{padding-left:24px;padding-right:24px}
@@ -1504,46 +1586,52 @@ footer .bottom{padding-top:22px;display:flex;justify-content:space-between;flex-
   </div>
 </section>
 
-<section class="cta-band" id="agende">
-  <div class="wrap">
-    <h2 class="reveal">Sua primeira experiência é por nossa conta.</h2>
-    <p class="reveal d1">Venha conhecer o instituto, pisar no tatame e conversar com a nossa equipe!</p>
-    <div class="cta-actions reveal d2">
-      <a href="https://wa.me/5561998368581?text=Ol%C3%A1!%20Gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20o%20Instituto%20Hotate!" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Falar no WhatsApp</a>
-      <a href="https://www.google.com/maps/place/Dojo+Hotate/data=!4m2!3m1!1s0x935a39dbbdec803d:0x5c3e30bcdd22ceb9?sa=X&ved=1t:242&ictx=111" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Ver como chegar</a>
+<section class="ct" id="agende" aria-labelledby="ct-title">
+  <div class="ct-deco" aria-hidden="true">
+    <div class="ct-l">
+      <img src="/assets/cta/lanterna-500.webp" srcset="/assets/cta/lanterna-360.webp 360w, /assets/cta/lanterna-500.webp 500w" sizes="(max-width:900px) 395px, 580px" width="500" height="294" alt="" loading="lazy" decoding="async">
+      <span class="ct-glow"></span>
+    </div>
+    <img class="ct-r" src="/assets/cta/pergaminhos-398.webp" width="398" height="294" alt="" loading="lazy" decoding="async">
+  </div>
+  <div class="ct-in">
+    <h2 id="ct-title"><span class="ct-l1">Sua primeira experiência </span><span class="ct-l2">é por nossa conta.</span></h2>
+    <p>Venha conhecer o Instituto, realizar um <strong style="white-space:nowrap">treino experimental</strong> e conversar com a nossa equipe!</p>
+    <div class="ct-actions">
+      <a class="ct-btn ct-btn-wa" href="https://wa.me/5561998368581?text=Ol%C3%A1!%20Quero%20agendar%20um%20treino%20experimental." target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21h.004c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.71 14.17c-.24.68-1.19 1.24-1.94 1.4-.53.11-1.22.2-3.55-.76-2.97-1.23-4.88-4.24-5.03-4.44-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.6-.37.8-.37.2 0 .4 0 .58.01.19.01.44-.07.68.53.25.6.85 2.08.92 2.23.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.18-.31.4-.44.53-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.48.13.65-.08.18-.2.75-.87.95-1.17.2-.3.4-.25.68-.15.28.1 1.75.83 2.05.98.3.15.5.23.58.35.08.13.08.75-.16 1.43z"/></svg>Falar no WhatsApp</a>
+      <a class="ct-btn ct-btn-map" href="https://www.google.com/maps/place/Dojo+Hotate/data=!4m2!3m1!1s0x935a39dbbdec803d:0x5c3e30bcdd22ceb9" target="_blank" rel="noopener noreferrer" aria-label="Ver como chegar pelo Google Maps (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4M8 13.2h.01M12 13.2h.01M16 13.2h.01M8 17h.01M12 17h.01M16 17h.01"/></svg>Ver como chegar</a>
     </div>
   </div>
 </section>
 
-<section class="on-white local" id="local">
-  <div class="wrap">
-    <div class="grid">
-      <div class="reveal">
-        <span class="eyebrow">Onde estamos</span>
-        <h2 style="font-size:clamp(1.8rem,3.4vw,2.4rem);margin-top:16px">Tudo em um só endereço, em Brasília.</h2>
-        <ul>
-          <li><span class="k">場</span><div><b>Endereço</b><span>Grande Colorado Condomínio Jardim Europa II Área Comercial, Edifício Porto Belo Loja 2 - Sobradinho II, Brasília - DF, 73105-904</span></div></li>
-          <li><span class="k">車</span><div><b>Estacionamento</b><span>Disponível nas proximidades.</span></div></li>
-          <li><span class="k">道</span><div><b>Acesso</b><span>Próximo a paradas de ônibus e ciclovias.</span></div></li>
-          <li><span class="k">話</span><div><b>Contato</b><span>(61) 99836-8581 · dojo.hotate@gmail.com</span></div></li>
-        </ul>
-        <a href="https://www.google.com/maps/place/Dojo+Hotate/data=!4m2!3m1!1s0x935a39dbbdec803d:0x5c3e30bcdd22ceb9?sa=X&ved=1t:242&ictx=111" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="margin-top:26px">Ver rota no mapa</a>
-      </div>
-      <div class="map-card reveal d2">
-        <svg viewBox="0 0 400 500">
-          <path d="M40 90 C 140 40, 260 40, 360 90" stroke="var(--ink)" stroke-opacity=".12" stroke-width="2" fill="none"/>
-          <path d="M60 130 C 150 200, 250 200, 340 130" stroke="var(--ink)" stroke-opacity=".1" stroke-width="2" fill="none"/>
-          <path d="M200 20 L200 480" stroke="var(--ink)" stroke-opacity=".08" stroke-width="2" fill="none"/>
-          <path d="M30 250 C 150 260, 250 260, 370 250" stroke="var(--ink)" stroke-opacity=".1" stroke-width="2" fill="none"/>
-          <g fill="var(--ink)" opacity=".06">
-            <rect x="80" y="150" width="46" height="30"/><rect x="270" y="160" width="34" height="46"/>
-            <rect x="100" y="300" width="38" height="26"/><rect x="250" y="310" width="50" height="34"/>
-          </g>
-          <circle cx="200" cy="250" r="9" fill="var(--red)"/>
-          <circle cx="200" cy="250" r="20" stroke="var(--red)" stroke-opacity=".35" stroke-width="2" fill="none"/>
-        </svg>
-      </div>
+<section class="lc" id="local" aria-labelledby="lc-title">
+  <div class="lc-wrap">
+    <div class="lc-head">
+      <p class="lc-eyebrow">Onde estamos</p>
+      <h2 id="lc-title">Tudo em um só<br> endereço, <strong>em Brasília.</strong></h2>
     </div>
+    <figure class="lc-photo">
+      <img src="/assets/local/dojo-grupo-900.webp" srcset="/assets/local/dojo-grupo-520.webp 520w, /assets/local/dojo-grupo-900.webp 900w" sizes="(max-width:900px) 100vw, 600px" width="900" height="570" alt="Alunos e professores do Instituto Hotate reunidos no tatame, com o banner do torii ao fundo" loading="lazy" decoding="async">
+    </figure>
+    <ul class="lc-list">
+      <li>
+        <svg class="lc-ico lc-ico-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7.5 7.5 0 0 0-7.5 7.5c0 5.4 7.5 12.5 7.5 12.5s7.500-7.1 7.500-12.500A7.500 7.500 0 0 0 12 2zm0 10.300a2.800 2.800 0 1 1 0-5.600 2.800 2.800 0 0 1 0 5.600z"/></svg>
+        <div><b>Endereço</b><p>Grande Colorado, Condomínio Jardim Europa II, Área Comercial, Edifício Porto Belo, Loja 2 – Sobradinho II, Brasília – DF, CEP 73105-904</p></div>
+      </li>
+      <li>
+        <svg class="lc-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 17v-4.6L5.6 7a1.8 1.8 0 0 1 1.7-1.2h9.4A1.8 1.8 0 0 1 18.4 7l2.1 5.400V17zM3.5 12.400h17M5.500 17v2.200M18.500 17v2.200M7 14.700h.01M17 14.700h.01"/></svg>
+        <div><b>Estacionamento</b><p>Disponível no próprio centro.</p></div>
+      </li>
+      <li>
+        <svg class="lc-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M8 21h8M12 5h6l2.500 2.500L18 10h-6M12 12H6l-2.500 2.500L6 17h6"/></svg>
+        <div><b>Acesso</b><p>Prático e com saída para as vias principais.</p></div>
+      </li>
+      <li>
+        <svg class="lc-ico lc-ico-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21h.004c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.71 14.17c-.24.68-1.19 1.24-1.94 1.4-.53.11-1.22.2-3.55-.76-2.97-1.23-4.88-4.24-5.03-4.44-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.6-.37.8-.37.2 0 .4 0 .58.01.19.01.44-.07.68.53.25.6.85 2.08.92 2.23.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.18-.31.4-.44.53-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.48.13.65-.08.18-.2.75-.87.95-1.17.2-.3.4-.25.68-.15.28.1 1.75.83 2.05.98.3.15.5.23.58.35.08.13.08.75-.16 1.43z"/></svg>
+        <div><b>Contato</b><p><a href="https://wa.me/5561998368581?text=Ol%C3%A1!%20Quero%20agendar%20um%20treino%20experimental." target="_blank" rel="noopener noreferrer" aria-label="Chamar (61) 99836-8581 no WhatsApp (abre em nova aba)">(61) 99836-8581</a> – Fale com a nossa equipe.</p></div>
+      </li>
+    </ul>
+    <a class="lc-btn" href="https://www.google.com/maps/place/Dojo+Hotate/data=!4m2!3m1!1s0x935a39dbbdec803d:0x5c3e30bcdd22ceb9" target="_blank" rel="noopener noreferrer" aria-label="Ver no Google Maps (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7.5 7.5 0 0 0-7.5 7.5c0 5.4 7.5 12.5 7.5 12.5s7.5-7.1 7.5-12.5A7.5 7.5 0 0 0 12 2zm0 10.3a2.8 2.8 0 1 1 0-5.6 2.8 2.8 0 0 1 0 5.6z"/></svg>Ver no Google Maps</a>
   </div>
 </section>
 
@@ -1682,7 +1770,7 @@ footer .bottom{padding-top:22px;display:flex;justify-content:space-between;flex-
   }, {threshold:.16, rootMargin:'0px 0px -60px 0px'});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
   const abIo = new IntersectionObserver((es)=>{ es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); abIo.unobserve(e.target); } }); }, {threshold:.12});
-  document.querySelectorAll('.ab,.dm,.vl').forEach(el=>abIo.observe(el));
+  document.querySelectorAll('.ab,.dm,.vl,.ct,.lc').forEach(el=>abIo.observe(el));
 
 
   /* continuous background dojo-watermark parallax */
